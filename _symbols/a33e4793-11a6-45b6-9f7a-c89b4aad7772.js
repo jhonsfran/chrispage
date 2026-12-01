@@ -1,4 +1,4 @@
-// Pricing Table 1 - Updated November 25, 2026
+// Pricing Table 1 - Updated December 1, 2026
 function noop() { }
 function assign(tar, src) {
     // @ts-ignore

@@ -1,4 +1,4 @@
-// Icon Cards - Updated November 25, 2026
+// Icon Cards - Updated December 1, 2026
 function noop() { }
 function assign(tar, src) {
     // @ts-ignore

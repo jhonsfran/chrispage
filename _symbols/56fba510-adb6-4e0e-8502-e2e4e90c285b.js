@@ -1,4 +1,4 @@
-// Trainer und Referenzen - Updated November 25, 2026
+// Trainer und Referenzen - Updated December 1, 2026
 function noop() { }
 function run(fn) {
     return fn();

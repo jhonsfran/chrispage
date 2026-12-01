@@ -1,4 +1,4 @@
-// Filter und Blogbeiträge - Updated November 25, 2026
+// Filter und Blogbeiträge - Updated December 1, 2026
 function noop() { }
 const identity = x => x;
 function run(fn) {

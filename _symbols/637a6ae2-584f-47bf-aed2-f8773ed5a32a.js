@@ -1,4 +1,4 @@
-// Flexible Formate - Updated November 25, 2026
+// Flexible Formate - Updated December 1, 2026
 function noop() { }
 function run(fn) {
     return fn();
