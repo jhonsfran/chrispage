@@ -1,4 +1,4 @@
-// Featured Stats 2 - Updated December 1, 2026
+// Featured Stats 2 - Updated December 4, 2026
 function noop() { }
 function assign(tar, src) {
     // @ts-ignore

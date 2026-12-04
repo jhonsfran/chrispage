@@ -1,4 +1,4 @@
-// New Hero block - Updated December 1, 2026
+// New Hero block - Updated December 4, 2026
 function noop() { }
 function run(fn) {
     return fn();

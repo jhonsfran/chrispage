@@ -1,4 +1,4 @@
-// Multi-Gallery - Updated December 1, 2026
+// Multi-Gallery - Updated December 4, 2026
 function noop() { }
 function run(fn) {
     return fn();

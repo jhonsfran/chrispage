@@ -1,4 +1,4 @@
-// Wirkungsanalyse FAQ - Updated December 1, 2026
+// Wirkungsanalyse FAQ - Updated December 4, 2026
 function noop() { }
 function run(fn) {
     return fn();

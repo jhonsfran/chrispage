@@ -1,4 +1,4 @@
-// Accordion - Updated December 1, 2026
+// Accordion - Updated December 4, 2026
 function noop() { }
 const identity = x => x;
 function assign(tar, src) {
