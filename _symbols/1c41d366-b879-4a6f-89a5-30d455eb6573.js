@@ -1,4 +1,4 @@
-// Video Embed - Updated December 9, 2026
+// Video Embed - Updated December 11, 2026
 function noop() { }
 const identity = x => x;
 function assign(tar, src) {
