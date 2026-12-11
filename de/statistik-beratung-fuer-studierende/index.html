@@ -8,6 +8,19 @@
     <body id="page">
       undefined
       <script type="module">
+      import('/_symbols/993e6a6a-66ea-42c8-b795-9c58a4fa4287.js')
+      .then(({default:App}) => {
+        
+            new App({
+              target: document.querySelector('#section-eb5dd5ad'),
+              hydrate: true,
+              props: {"section_title":"","offers":[]}
+            })
+          
+      })
+      .catch(e => console.error(e))
+    
+
       import('/_symbols/3acbe6e6-5c15-4c04-b867-cd2347e95af0.js')
       .then(({default:App}) => {
         
