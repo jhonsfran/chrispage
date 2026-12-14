@@ -1,4 +1,4 @@
-// Landing Page Studis und Unternehmen - Updated December 11, 2026
+// Landing Page Studis und Unternehmen - Updated December 14, 2026
 function noop() { }
 function run(fn) {
     return fn();

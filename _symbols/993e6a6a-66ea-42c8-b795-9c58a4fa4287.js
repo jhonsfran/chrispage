@@ -1,4 +1,4 @@
-// ANGEBOT Nachhilfe - Updated December 11, 2026
+// ANGEBOT Nachhilfe - Updated December 14, 2026
 function noop() { }
 function run(fn) {
     return fn();
@@ -547,15 +547,16 @@ class SvelteComponent {
 
 function get_each_context(ctx, list, i) {
 	const child_ctx = ctx.slice();
-	child_ctx[3] = list[i];
-	child_ctx[5] = i;
+	child_ctx[5] = list[i];
+	child_ctx[7] = i;
 	return child_ctx;
 }
 
-// (332:10) {#if offer.image?.url}
+// (371:10) {#if offer.image?.url}
 function create_if_block_4(ctx) {
 	let img;
 	let img_src_value;
+	let img_alt_value;
 
 	return {
 		c() {
@@ -576,8 +577,8 @@ function create_if_block_4(ctx) {
 		},
 		h() {
 			attr(img, "class", "offer-card-image svelte-7mhaih");
-			if (!src_url_equal(img.src, img_src_value = /*offer*/ ctx[3].image.url)) attr(img, "src", img_src_value);
-			attr(img, "alt", "");
+			if (!src_url_equal(img.src, img_src_value = /*offer*/ ctx[5].image.url)) attr(img, "src", img_src_value);
+			attr(img, "alt", img_alt_value = /*offer*/ ctx[5].image.alt || '');
 			attr(img, "width", "1536");
 			attr(img, "height", "1024");
 			attr(img, "loading", "lazy");
@@ -586,8 +587,12 @@ function create_if_block_4(ctx) {
 			insert_hydration(target, img, anchor);
 		},
 		p(ctx, dirty) {
-			if (dirty & /*offers*/ 2 && !src_url_equal(img.src, img_src_value = /*offer*/ ctx[3].image.url)) {
+			if (dirty & /*offers*/ 1 && !src_url_equal(img.src, img_src_value = /*offer*/ ctx[5].image.url)) {
 				attr(img, "src", img_src_value);
+			}
+
+			if (dirty & /*offers*/ 1 && img_alt_value !== (img_alt_value = /*offer*/ ctx[5].image.alt || '')) {
+				attr(img, "alt", img_alt_value);
 			}
 		},
 		d(detaching) {
@@ -596,10 +601,11 @@ function create_if_block_4(ctx) {
 	};
 }
 
-// (370:12) {#if offer.image?.url}
+// (417:12) {#if offer.image?.url}
 function create_if_block_3(ctx) {
 	let img;
 	let img_src_value;
+	let img_alt_value;
 
 	return {
 		c() {
@@ -620,8 +626,8 @@ function create_if_block_3(ctx) {
 		},
 		h() {
 			attr(img, "class", "offer-dialog-image svelte-7mhaih");
-			if (!src_url_equal(img.src, img_src_value = /*offer*/ ctx[3].image.url)) attr(img, "src", img_src_value);
-			attr(img, "alt", "");
+			if (!src_url_equal(img.src, img_src_value = /*offer*/ ctx[5].image.url)) attr(img, "src", img_src_value);
+			attr(img, "alt", img_alt_value = /*offer*/ ctx[5].image.alt || '');
 			attr(img, "width", "1536");
 			attr(img, "height", "1024");
 			attr(img, "loading", "lazy");
@@ -630,8 +636,12 @@ function create_if_block_3(ctx) {
 			insert_hydration(target, img, anchor);
 		},
 		p(ctx, dirty) {
-			if (dirty & /*offers*/ 2 && !src_url_equal(img.src, img_src_value = /*offer*/ ctx[3].image.url)) {
+			if (dirty & /*offers*/ 1 && !src_url_equal(img.src, img_src_value = /*offer*/ ctx[5].image.url)) {
 				attr(img, "src", img_src_value);
+			}
+
+			if (dirty & /*offers*/ 1 && img_alt_value !== (img_alt_value = /*offer*/ ctx[5].image.alt || '')) {
+				attr(img, "alt", img_alt_value);
 			}
 		},
 		d(detaching) {
@@ -640,10 +650,10 @@ function create_if_block_3(ctx) {
 	};
 }
 
-// (384:14) {#if offer.description}
+// (434:14) {#if offer.description}
 function create_if_block_2(ctx) {
 	let p;
-	let t_value = /*offer*/ ctx[3].description + "";
+	let t_value = /*offer*/ ctx[5].description + "";
 	let t;
 
 	return {
@@ -667,7 +677,7 @@ function create_if_block_2(ctx) {
 			append_hydration(p, t);
 		},
 		p(ctx, dirty) {
-			if (dirty & /*offers*/ 2 && t_value !== (t_value = /*offer*/ ctx[3].description + "")) set_data(t, t_value);
+			if (dirty & /*offers*/ 1 && t_value !== (t_value = /*offer*/ ctx[5].description + "")) set_data(t, t_value);
 		},
 		d(detaching) {
 			if (detaching) detach(p);
@@ -675,14 +685,14 @@ function create_if_block_2(ctx) {
 	};
 }
 
-// (388:14) {#if offer.price}
+// (440:14) {#if offer.price}
 function create_if_block_1(ctx) {
 	let div;
 	let span;
 	let t0;
 	let t1;
 	let strong;
-	let t2_value = /*offer*/ ctx[3].price + "";
+	let t2_value = /*offer*/ ctx[5].price + "";
 	let t2;
 
 	return {
@@ -724,7 +734,7 @@ function create_if_block_1(ctx) {
 			append_hydration(strong, t2);
 		},
 		p(ctx, dirty) {
-			if (dirty & /*offers*/ 2 && t2_value !== (t2_value = /*offer*/ ctx[3].price + "")) set_data(t2, t2_value);
+			if (dirty & /*offers*/ 1 && t2_value !== (t2_value = /*offer*/ ctx[5].price + "")) set_data(t2, t2_value);
 		},
 		d(detaching) {
 			if (detaching) detach(div);
@@ -732,11 +742,11 @@ function create_if_block_1(ctx) {
 	};
 }
 
-// (395:14) {#if offer.link?.url}
+// (447:14) {#if offerTarget(offer).url}
 function create_if_block(ctx) {
 	let a;
 	let span0;
-	let t0_value = (/*offer*/ ctx[3].link.label || 'Zum Angebot') + "";
+	let t0_value = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).label + "";
 	let t0;
 	let t1;
 	let span1;
@@ -771,7 +781,7 @@ function create_if_block(ctx) {
 		h() {
 			attr(span1, "aria-hidden", "true");
 			attr(a, "class", "offer-link svelte-7mhaih");
-			attr(a, "href", a_href_value = /*offer*/ ctx[3].link.url);
+			attr(a, "href", a_href_value = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).url);
 		},
 		m(target, anchor) {
 			insert_hydration(target, a, anchor);
@@ -782,9 +792,9 @@ function create_if_block(ctx) {
 			append_hydration(span1, t2);
 		},
 		p(ctx, dirty) {
-			if (dirty & /*offers*/ 2 && t0_value !== (t0_value = (/*offer*/ ctx[3].link.label || 'Zum Angebot') + "")) set_data(t0, t0_value);
+			if (dirty & /*offers*/ 1 && t0_value !== (t0_value = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).label + "")) set_data(t0, t0_value);
 
-			if (dirty & /*offers*/ 2 && a_href_value !== (a_href_value = /*offer*/ ctx[3].link.url)) {
+			if (dirty & /*offers*/ 1 && a_href_value !== (a_href_value = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).url)) {
 				attr(a, "href", a_href_value);
 			}
 		},
@@ -794,14 +804,14 @@ function create_if_block(ctx) {
 	};
 }
 
-// (322:4) {#each offers || [] as offer, index}
+// (359:4) {#each offers || [] as offer, index}
 function create_each_block(ctx) {
 	let article;
 	let a;
 	let t0;
 	let div0;
 	let h30;
-	let t1_value = /*offer*/ ctx[3].title + "";
+	let t1_value = /*offer*/ ctx[5].title + "";
 	let t1;
 	let t2;
 	let span1;
@@ -820,19 +830,20 @@ function create_each_block(ctx) {
 	let t8;
 	let div1;
 	let h31;
-	let t9_value = /*offer*/ ctx[3].title + "";
+	let t9_value = /*offer*/ ctx[5].title + "";
 	let t9;
 	let t10;
 	let t11;
 	let t12;
+	let show_if = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).url;
 	let t13;
 	let mounted;
 	let dispose;
-	let if_block0 = /*offer*/ ctx[3].image?.url && create_if_block_4(ctx);
-	let if_block1 = /*offer*/ ctx[3].image?.url && create_if_block_3(ctx);
-	let if_block2 = /*offer*/ ctx[3].description && create_if_block_2(ctx);
-	let if_block3 = /*offer*/ ctx[3].price && create_if_block_1(ctx);
-	let if_block4 = /*offer*/ ctx[3].link?.url && create_if_block(ctx);
+	let if_block0 = /*offer*/ ctx[5].image?.url && create_if_block_4(ctx);
+	let if_block1 = /*offer*/ ctx[5].image?.url && create_if_block_3(ctx);
+	let if_block2 = /*offer*/ ctx[5].description && create_if_block_2(ctx);
+	let if_block3 = /*offer*/ ctx[5].price && create_if_block_1(ctx);
+	let if_block4 = show_if && create_if_block(ctx);
 
 	return {
 		c() {
@@ -892,7 +903,7 @@ function create_each_block(ctx) {
 			t1 = claim_text(h30_nodes, t1_value);
 			h30_nodes.forEach(detach);
 			t2 = claim_space(div0_nodes);
-			span1 = claim_element(div0_nodes, "SPAN", { class: true, id: true });
+			span1 = claim_element(div0_nodes, "SPAN", { class: true });
 			var span1_nodes = children(span1);
 			t3 = claim_text(span1_nodes, "Details & Preis\n              ");
 			span0 = claim_element(span1_nodes, "SPAN", { "aria-hidden": true });
@@ -952,31 +963,30 @@ function create_each_block(ctx) {
 			this.h();
 		},
 		h() {
-			attr(h30, "id", 'offer-title-' + /*index*/ ctx[5]);
+			attr(h30, "id", 'offer-title-' + /*index*/ ctx[7]);
 			attr(h30, "class", "svelte-7mhaih");
 			attr(span0, "aria-hidden", "true");
 			attr(span1, "class", "offer-card-action svelte-7mhaih");
-			attr(span1, "id", 'offer-action-' + /*index*/ ctx[5]);
 			attr(div0, "class", "offer-card-body svelte-7mhaih");
 			attr(a, "class", "offer-card svelte-7mhaih");
-			attr(a, "href", a_href_value = /*offer*/ ctx[3].link?.url);
+			attr(a, "href", a_href_value = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).url);
 			attr(a, "aria-haspopup", "dialog");
-			attr(a, "aria-controls", 'offer-dialog-' + /*index*/ ctx[5]);
-			attr(a, "aria-labelledby", 'offer-title-' + /*index*/ ctx[5] + ' offer-action-' + /*index*/ ctx[5]);
+			attr(a, "aria-controls", 'offer-dialog-' + /*index*/ ctx[7]);
+			attr(a, "aria-labelledby", 'offer-title-' + /*index*/ ctx[7]);
 			attr(span2, "aria-hidden", "true");
 			attr(button, "type", "submit");
 			attr(button, "class", "offer-close svelte-7mhaih");
 			attr(button, "aria-label", "Angebot schließen");
 			attr(form, "method", "dialog");
 			attr(form, "class", "offer-close-form svelte-7mhaih");
-			attr(h31, "id", 'offer-dialog-title-' + /*index*/ ctx[5]);
+			attr(h31, "id", 'offer-dialog-title-' + /*index*/ ctx[7]);
 			attr(h31, "class", "svelte-7mhaih");
 			attr(div1, "class", "offer-dialog-body svelte-7mhaih");
 			attr(div2, "class", "offer-dialog-layout svelte-7mhaih");
-			toggle_class(div2, "with-image", /*offer*/ ctx[3].image?.url);
-			attr(dialog, "id", 'offer-dialog-' + /*index*/ ctx[5]);
+			toggle_class(div2, "with-image", /*offer*/ ctx[5].image?.url);
+			attr(dialog, "id", 'offer-dialog-' + /*index*/ ctx[7]);
 			attr(dialog, "class", "offer-dialog svelte-7mhaih");
-			attr(dialog, "aria-labelledby", 'offer-dialog-title-' + /*index*/ ctx[5]);
+			attr(dialog, "aria-labelledby", 'offer-dialog-title-' + /*index*/ ctx[7]);
 			attr(article, "class", "offer svelte-7mhaih");
 		},
 		m(target, anchor) {
@@ -1023,7 +1033,7 @@ function create_each_block(ctx) {
 			}
 		},
 		p(ctx, dirty) {
-			if (/*offer*/ ctx[3].image?.url) {
+			if (/*offer*/ ctx[5].image?.url) {
 				if (if_block0) {
 					if_block0.p(ctx, dirty);
 				} else {
@@ -1036,13 +1046,13 @@ function create_each_block(ctx) {
 				if_block0 = null;
 			}
 
-			if (dirty & /*offers*/ 2 && t1_value !== (t1_value = /*offer*/ ctx[3].title + "")) set_data(t1, t1_value);
+			if (dirty & /*offers*/ 1 && t1_value !== (t1_value = /*offer*/ ctx[5].title + "")) set_data(t1, t1_value);
 
-			if (dirty & /*offers*/ 2 && a_href_value !== (a_href_value = /*offer*/ ctx[3].link?.url)) {
+			if (dirty & /*offers*/ 1 && a_href_value !== (a_href_value = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).url)) {
 				attr(a, "href", a_href_value);
 			}
 
-			if (/*offer*/ ctx[3].image?.url) {
+			if (/*offer*/ ctx[5].image?.url) {
 				if (if_block1) {
 					if_block1.p(ctx, dirty);
 				} else {
@@ -1055,9 +1065,9 @@ function create_each_block(ctx) {
 				if_block1 = null;
 			}
 
-			if (dirty & /*offers*/ 2 && t9_value !== (t9_value = /*offer*/ ctx[3].title + "")) set_data(t9, t9_value);
+			if (dirty & /*offers*/ 1 && t9_value !== (t9_value = /*offer*/ ctx[5].title + "")) set_data(t9, t9_value);
 
-			if (/*offer*/ ctx[3].description) {
+			if (/*offer*/ ctx[5].description) {
 				if (if_block2) {
 					if_block2.p(ctx, dirty);
 				} else {
@@ -1070,7 +1080,7 @@ function create_each_block(ctx) {
 				if_block2 = null;
 			}
 
-			if (/*offer*/ ctx[3].price) {
+			if (/*offer*/ ctx[5].price) {
 				if (if_block3) {
 					if_block3.p(ctx, dirty);
 				} else {
@@ -1083,7 +1093,9 @@ function create_each_block(ctx) {
 				if_block3 = null;
 			}
 
-			if (/*offer*/ ctx[3].link?.url) {
+			if (dirty & /*offers*/ 1) show_if = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).url;
+
+			if (show_if) {
 				if (if_block4) {
 					if_block4.p(ctx, dirty);
 				} else {
@@ -1096,8 +1108,8 @@ function create_each_block(ctx) {
 				if_block4 = null;
 			}
 
-			if (dirty & /*offers*/ 2) {
-				toggle_class(div2, "with-image", /*offer*/ ctx[3].image?.url);
+			if (dirty & /*offers*/ 1) {
+				toggle_class(div2, "with-image", /*offer*/ ctx[5].image?.url);
 			}
 		},
 		d(detaching) {
@@ -1119,7 +1131,7 @@ function create_fragment(ctx) {
 	let t0;
 	let t1;
 	let div;
-	let each_value = /*offers*/ ctx[1] || [];
+	let each_value = /*offers*/ ctx[0] || [];
 	let each_blocks = [];
 
 	for (let i = 0; i < each_value.length; i += 1) {
@@ -1130,7 +1142,7 @@ function create_fragment(ctx) {
 		c() {
 			section = element("section");
 			h2 = element("h2");
-			t0 = text(/*section_title*/ ctx[0]);
+			t0 = text(/*section_title*/ ctx[1]);
 			t1 = space();
 			div = element("div");
 
@@ -1150,7 +1162,7 @@ function create_fragment(ctx) {
 			var section_nodes = children(section);
 			h2 = claim_element(section_nodes, "H2", { id: true, class: true });
 			var h2_nodes = children(h2);
-			t0 = claim_text(h2_nodes, /*section_title*/ ctx[0]);
+			t0 = claim_text(h2_nodes, /*section_title*/ ctx[1]);
 			h2_nodes.forEach(detach);
 			t1 = claim_space(section_nodes);
 			div = claim_element(section_nodes, "DIV", { class: true });
@@ -1186,10 +1198,10 @@ function create_fragment(ctx) {
 			}
 		},
 		p(ctx, [dirty]) {
-			if (dirty & /*section_title*/ 1) set_data(t0, /*section_title*/ ctx[0]);
+			if (dirty & /*section_title*/ 2) set_data(t0, /*section_title*/ ctx[1]);
 
-			if (dirty & /*closeOnBackdrop, offers, openOffer*/ 2) {
-				each_value = /*offers*/ ctx[1] || [];
+			if (dirty & /*closeOnBackdrop, offers, offerTarget, openOffer*/ 5) {
+				each_value = /*offers*/ ctx[0] || [];
 				let i;
 
 				for (i = 0; i < each_value.length; i += 1) {
@@ -1244,22 +1256,51 @@ function closeOnBackdrop(event) {
 
 function instance($$self, $$props, $$invalidate) {
 	let { props } = $$props;
-	let { section_title } = $$props;
 	let { offers } = $$props;
+	let { section_title } = $$props;
 
-	$$self.$$set = $$props => {
-		if ('props' in $$props) $$invalidate(2, props = $$props.props);
-		if ('section_title' in $$props) $$invalidate(0, section_title = $$props.section_title);
-		if ('offers' in $$props) $$invalidate(1, offers = $$props.offers);
+	const links = {
+		'Prüfung vorbereiten': {
+			url: '/statistik-beratung-fuer-studierende/statistik-mathematik',
+			label: 'Zur Prüfungsvorbereitung'
+		},
+		'Gemeinsam auswerten': {
+			url: '/statistik-beratung-fuer-studierende/statistische-auswertung',
+			label: 'Zur gemeinsamen Auswertung'
+		},
+		'Auswertung zum Fixpreis': {
+			url: '/statistik-beratung-fuer-studierende/auswertung-abschlussarbeit',
+			label: 'Zur Auswertung zum Fixpreis'
+		}
 	};
 
-	return [section_title, offers, props];
+	function offerTarget(offer) {
+		const fallback = links[offer.title?.trim()];
+		const link = offer.link || offer.url;
+
+		const url = typeof link === 'string'
+		? link
+		: link?.url || link?.href;
+
+		return {
+			url: url?.trim() || fallback?.url,
+			label: link?.label?.trim() || fallback?.label || 'Zum Angebot'
+		};
+	}
+
+	$$self.$$set = $$props => {
+		if ('props' in $$props) $$invalidate(3, props = $$props.props);
+		if ('offers' in $$props) $$invalidate(0, offers = $$props.offers);
+		if ('section_title' in $$props) $$invalidate(1, section_title = $$props.section_title);
+	};
+
+	return [offers, section_title, offerTarget, props];
 }
 
 class Component extends SvelteComponent {
 	constructor(options) {
 		super();
-		init(this, options, instance, create_fragment, safe_not_equal, { props: 2, section_title: 0, offers: 1 });
+		init(this, options, instance, create_fragment, safe_not_equal, { props: 3, offers: 0, section_title: 1 });
 	}
 }
 

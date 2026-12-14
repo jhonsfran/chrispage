@@ -1,4 +1,4 @@
-// Für wen ist das geeignet? - Updated December 11, 2026
+// Für wen ist das geeignet? - Updated December 14, 2026
 function noop() { }
 function run(fn) {
     return fn();

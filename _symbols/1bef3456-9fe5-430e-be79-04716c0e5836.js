@@ -1,4 +1,4 @@
-// Site Navigation not Homepage - Updated December 11, 2026
+// Site Navigation not Homepage - Updated December 14, 2026
 function noop() { }
 function assign(tar, src) {
     // @ts-ignore
