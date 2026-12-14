@@ -552,7 +552,7 @@ function get_each_context(ctx, list, i) {
 	return child_ctx;
 }
 
-// (371:10) {#if offer.image?.url}
+// (362:10) {#if offer.image?.url}
 function create_if_block_4(ctx) {
 	let img;
 	let img_src_value;
@@ -576,7 +576,7 @@ function create_if_block_4(ctx) {
 			this.h();
 		},
 		h() {
-			attr(img, "class", "offer-card-image svelte-7mhaih");
+			attr(img, "class", "offer-card-image svelte-n6h2mp");
 			if (!src_url_equal(img.src, img_src_value = /*offer*/ ctx[5].image.url)) attr(img, "src", img_src_value);
 			attr(img, "alt", img_alt_value = /*offer*/ ctx[5].image.alt || '');
 			attr(img, "width", "1536");
@@ -601,7 +601,7 @@ function create_if_block_4(ctx) {
 	};
 }
 
-// (417:12) {#if offer.image?.url}
+// (408:12) {#if offer.image?.url}
 function create_if_block_3(ctx) {
 	let img;
 	let img_src_value;
@@ -625,7 +625,7 @@ function create_if_block_3(ctx) {
 			this.h();
 		},
 		h() {
-			attr(img, "class", "offer-dialog-image svelte-7mhaih");
+			attr(img, "class", "offer-dialog-image svelte-n6h2mp");
 			if (!src_url_equal(img.src, img_src_value = /*offer*/ ctx[5].image.url)) attr(img, "src", img_src_value);
 			attr(img, "alt", img_alt_value = /*offer*/ ctx[5].image.alt || '');
 			attr(img, "width", "1536");
@@ -650,7 +650,7 @@ function create_if_block_3(ctx) {
 	};
 }
 
-// (434:14) {#if offer.description}
+// (425:14) {#if offer.description}
 function create_if_block_2(ctx) {
 	let p;
 	let t_value = /*offer*/ ctx[5].description + "";
@@ -670,7 +670,7 @@ function create_if_block_2(ctx) {
 			this.h();
 		},
 		h() {
-			attr(p, "class", "offer-description svelte-7mhaih");
+			attr(p, "class", "offer-description svelte-n6h2mp");
 		},
 		m(target, anchor) {
 			insert_hydration(target, p, anchor);
@@ -685,7 +685,7 @@ function create_if_block_2(ctx) {
 	};
 }
 
-// (440:14) {#if offer.price}
+// (431:14) {#if offer.price}
 function create_if_block_1(ctx) {
 	let div;
 	let span;
@@ -721,9 +721,9 @@ function create_if_block_1(ctx) {
 			this.h();
 		},
 		h() {
-			attr(span, "class", "svelte-7mhaih");
-			attr(strong, "class", "svelte-7mhaih");
-			attr(div, "class", "offer-price svelte-7mhaih");
+			attr(span, "class", "svelte-n6h2mp");
+			attr(strong, "class", "svelte-n6h2mp");
+			attr(div, "class", "offer-price svelte-n6h2mp");
 		},
 		m(target, anchor) {
 			insert_hydration(target, div, anchor);
@@ -742,7 +742,7 @@ function create_if_block_1(ctx) {
 	};
 }
 
-// (447:14) {#if offerTarget(offer).url}
+// (438:14) {#if offerTarget(offer).url}
 function create_if_block(ctx) {
 	let a;
 	let span0;
@@ -780,7 +780,7 @@ function create_if_block(ctx) {
 		},
 		h() {
 			attr(span1, "aria-hidden", "true");
-			attr(a, "class", "offer-link svelte-7mhaih");
+			attr(a, "class", "offer-link svelte-n6h2mp");
 			attr(a, "href", a_href_value = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).url);
 		},
 		m(target, anchor) {
@@ -804,7 +804,7 @@ function create_if_block(ctx) {
 	};
 }
 
-// (359:4) {#each offers || [] as offer, index}
+// (350:4) {#each offers || [] as offer, index}
 function create_each_block(ctx) {
 	let article;
 	let a;
@@ -964,30 +964,30 @@ function create_each_block(ctx) {
 		},
 		h() {
 			attr(h30, "id", 'offer-title-' + /*index*/ ctx[7]);
-			attr(h30, "class", "svelte-7mhaih");
+			attr(h30, "class", "svelte-n6h2mp");
 			attr(span0, "aria-hidden", "true");
-			attr(span1, "class", "offer-card-action svelte-7mhaih");
-			attr(div0, "class", "offer-card-body svelte-7mhaih");
-			attr(a, "class", "offer-card svelte-7mhaih");
+			attr(span1, "class", "offer-card-action svelte-n6h2mp");
+			attr(div0, "class", "offer-card-body svelte-n6h2mp");
+			attr(a, "class", "offer-card svelte-n6h2mp");
 			attr(a, "href", a_href_value = /*offerTarget*/ ctx[2](/*offer*/ ctx[5]).url);
 			attr(a, "aria-haspopup", "dialog");
 			attr(a, "aria-controls", 'offer-dialog-' + /*index*/ ctx[7]);
 			attr(a, "aria-labelledby", 'offer-title-' + /*index*/ ctx[7]);
 			attr(span2, "aria-hidden", "true");
 			attr(button, "type", "submit");
-			attr(button, "class", "offer-close svelte-7mhaih");
+			attr(button, "class", "offer-close svelte-n6h2mp");
 			attr(button, "aria-label", "Angebot schließen");
 			attr(form, "method", "dialog");
-			attr(form, "class", "offer-close-form svelte-7mhaih");
+			attr(form, "class", "offer-close-form svelte-n6h2mp");
 			attr(h31, "id", 'offer-dialog-title-' + /*index*/ ctx[7]);
-			attr(h31, "class", "svelte-7mhaih");
-			attr(div1, "class", "offer-dialog-body svelte-7mhaih");
-			attr(div2, "class", "offer-dialog-layout svelte-7mhaih");
+			attr(h31, "class", "svelte-n6h2mp");
+			attr(div1, "class", "offer-dialog-body svelte-n6h2mp");
+			attr(div2, "class", "offer-dialog-layout svelte-n6h2mp");
 			toggle_class(div2, "with-image", /*offer*/ ctx[5].image?.url);
 			attr(dialog, "id", 'offer-dialog-' + /*index*/ ctx[7]);
-			attr(dialog, "class", "offer-dialog svelte-7mhaih");
+			attr(dialog, "class", "offer-dialog svelte-n6h2mp");
 			attr(dialog, "aria-labelledby", 'offer-dialog-title-' + /*index*/ ctx[7]);
-			attr(article, "class", "offer svelte-7mhaih");
+			attr(article, "class", "offer svelte-n6h2mp");
 		},
 		m(target, anchor) {
 			insert_hydration(target, article, anchor);
@@ -1178,10 +1178,10 @@ function create_fragment(ctx) {
 		},
 		h() {
 			attr(h2, "id", "study-offers-title");
-			attr(h2, "class", "svelte-7mhaih");
-			attr(div, "class", "offer-grid svelte-7mhaih");
+			attr(h2, "class", "svelte-n6h2mp");
+			attr(div, "class", "offer-grid svelte-n6h2mp");
 			attr(section, "id", "angebote-studierende");
-			attr(section, "class", "study-offers svelte-7mhaih");
+			attr(section, "class", "study-offers svelte-n6h2mp");
 			attr(section, "aria-labelledby", "study-offers-title");
 		},
 		m(target, anchor) {
